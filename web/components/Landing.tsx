@@ -43,7 +43,7 @@ export function Hero() {
         <div className="hero-badges">
           <span className="chip">GitLab Transcend · Showcase</span>
           <span className="chip">MIT</span>
-          <span className="chip">103 tests</span>
+          <span className="chip">119 tests</span>
           <span className="chip">runs offline</span>
         </div>
         <div className="hero-logo">
@@ -120,7 +120,7 @@ const AGENTS = [
     name: "Cartographer",
     role: "Maps the blast radius from Orbit",
     detail:
-      "Calls get_graph_schema once, then query_graph with a Cypher-like traversal to pull direct callers, transitive dependents, triggered pipelines and CODEOWNERS.",
+      "Calls get_graph_schema once, then query_graph with Orbit's structured traversal DSL (not Cypher) to pull direct callers, transitive dependents, triggered pipelines and CODEOWNERS.",
     io: "MR diff → typed BlastRadius graph",
     accent: "#22d3ee",
   },
@@ -208,20 +208,23 @@ export function HowItWorks() {
       <motion.div {...fadeUp} className="transports">
         <div className="kicker">Meaningful Orbit use</div>
         <p>
-          One adapter, four interchangeable transports selected by <code>ORBIT_TRANSPORT</code>:
+          One adapter, five interchangeable transports selected by <code>ORBIT_TRANSPORT</code>:
         </p>
         <div className="transport-row">
           <span className="chip">MCP · query_graph / get_graph_schema</span>
           <span className="chip">REST · /api/v4/orbit/query</span>
-          <span className="chip">CLI · glab orbit query</span>
-          <span className="chip on">local · offline demo path</span>
+          <span className="chip">CLI · glab orbit remote query</span>
+          <span className="chip on">glab · orbit local index + sql</span>
+          <span className="chip">local · offline fixtures</span>
         </div>
         <pre className="codeblock">
-{`MATCH (changed)<-[:calls|imports|depends_on*1..$depth]-(dependent)
-WHERE changed.path IN $seeds
-OPTIONAL MATCH (changed)-[:triggers]->(p:pipeline)
-OPTIONAL MATCH (owner)-[:owns]->(dependent)
-RETURN changed, dependent, p, owner`}
+{`{"query": {"query_type": "traversal",
+           "node": {"id": "d", "entity": "Definition",
+                    "columns": ["id", "name", "path", "kind"],
+                    "filters": {"path": {"op": "starts_with",
+                                         "value": "group/proj/"}}},
+           "limit": 500},
+ "format": "raw"}`}
         </pre>
       </motion.div>
     </section>
@@ -305,8 +308,8 @@ export function Stack() {
         <motion.div className="card" {...fadeUp} transition={{ duration: 0.5, delay: 0.16 }}>
           <h3>Orbit + Skill</h3>
           <p className="muted">
-            MCP / REST / CLI / local transports. Ships as a Duo Agent Platform skill with an MR-open
-            auto-trigger, importable via the GitLab AI Catalog.
+            MCP / REST / CLI / glab-local / fixture transports. Ships as a Duo Agent Platform skill
+            with an MR-open auto-trigger, importable via the GitLab AI Catalog.
           </p>
         </motion.div>
       </div>
