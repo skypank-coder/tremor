@@ -17,7 +17,7 @@ GitLab/Devpost access.
 | Performs an action/automation, not chat | **[code ✓]** posts MR comment / files issue (Reviewer) |
 | MIT licensed | **[code ✓]** `LICENSE` |
 | Tells a story (pain → fix → what changes) | **[code ✓]** README + `DEVPOST.md` |
-| **Published to AI Catalog** | **[you]** — see step 2 |
+| Published to AI Catalog (optional — not a rule) | **[you]** — see step 2 |
 | Provisioned **open-source MIT GitLab project** + link | **[you]** — see step 1 |
 | Devpost submission (description) | **[you]** — text ready in `DEVPOST.md` |
 | **≤3-min public demo video** (no copyrighted music/TM) | **[you]** — script in `docs/VIDEO.md` |
@@ -35,14 +35,19 @@ git push -u origin main
 
 Confirm `LICENSE` (MIT) is detected at the repo root. Make the project **public**.
 
-## Step 2 — Publish the skill to the AI Catalog (REQUIRED)
+## Step 2 — Publish the skill to the AI Catalog (optional, not required by the rules)
 
-```bash
-glab duo skill install ./skills/blast-radius     # validate locally first
-glab duo catalog publish ./skills/blast-radius   # publish to the AI Catalog
-```
+The official rules require a public MIT repo + description + video — **not** an AI-Catalog
+listing. The skill artifact already lives in the public repo
+([`skills/blast-radius/SKILL.md`](skills/blast-radius/SKILL.md)). To additionally publish
+it on a GitLab instance that has the **Duo Agent Platform** enabled (strengthens the
+"reusable / replicable" story):
 
-Capture the published artifact URL — you'll paste it into Devpost.
+1. Top bar → **Explore → AI Catalog** (needs Maintainer/Owner role + Duo Agent Platform).
+2. Create an agent/flow from `SKILL.md`, set it to the published/shared visibility.
+3. Copy the catalog item URL — optionally paste it into Devpost.
+
+> Note: there is no `glab` CLI command to publish to the AI Catalog; it is a web-UI flow.
 
 ## Step 3 — Prove live Orbit (for the video)
 

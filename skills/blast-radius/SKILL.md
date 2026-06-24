@@ -58,15 +58,15 @@ The skill talks to Orbit through one adapter with five interchangeable transport
 (`local` / `glab` / `rest` / `cli` / `mcp`), selected by `ORBIT_TRANSPORT`. Verify
 any of them with `make orbit-check T=<transport>`.
 
-## Install (one line)
+## Install
 
-```bash
-glab duo skill install ./skills/blast-radius
-```
+This folder is a self-contained Duo Agent Platform skill. On a GitLab instance with the
+Duo Agent Platform enabled, import it through the **AI Catalog** (top bar → Explore → AI
+Catalog; Maintainer/Owner role) to publish and share it across projects.
 
-Then point a GitLab **Merge Request** webhook at your Tremor deployment's
-`POST /webhook/mr` (secret = `WEBHOOK_SECRET`). Opening an MR now triggers the flow
-automatically.
+To run the flow directly (no platform setup), point a GitLab **Merge Request** webhook at
+your Tremor deployment's `POST /webhook/mr` (secret = `WEBHOOK_SECRET`). Opening an MR
+then triggers the flow automatically.
 
 ## Configure
 
@@ -81,9 +81,7 @@ make demo        # boots backend + dashboard, seeds a blast graph from fixtures
 
 ## Publish to the AI Catalog (replicate this)
 
-This skill folder is self-contained and MIT-licensed. Publish it so any team can
-adopt pre-merge blast-radius analysis:
-
-```bash
-glab duo catalog publish ./skills/blast-radius
-```
+This skill folder is self-contained and MIT-licensed. To share it so any team can adopt
+pre-merge blast-radius analysis, import this `SKILL.md` via the **AI Catalog** (Explore →
+AI Catalog) on a GitLab instance with the Duo Agent Platform enabled, then publish the
+catalog item. (The AI Catalog is a web-UI flow — there is no `glab` publish command.)

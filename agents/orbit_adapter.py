@@ -381,7 +381,7 @@ class GlabLocalAdapter:
 
     def _sql(self, sql: str) -> list[dict]:
         proc = subprocess.run(
-            [self.binary, "orbit", "local", "sql", "--raw", sql],
+            [self.binary, "orbit", "local", "sql", "--format", "json", sql],
             capture_output=True,
             text=True,
             check=True,
@@ -389,17 +389,19 @@ class GlabLocalAdapter:
         return _rows(json.loads(proc.stdout or "[]"))
 
     def get_graph_schema(self) -> GraphSchema:
+        # The `schema` subcommand only prints a table; derive the real ontology from
+        # the graph itself via SQL (the kinds Orbit actually indexed for this repo).
         try:
-            proc = subprocess.run(
-                [self.binary, "orbit", "local", "schema", "--raw"],
-                capture_output=True,
-                text=True,
-                check=True,
-            )
-            tables = _rows(json.loads(proc.stdout or "{}"))
-            kinds = sorted({str(r.get("table") or r.get("name")) for r in tables if r})
+            node_rows = self._sql("SELECT DISTINCT definition_type AS kind FROM gl_definition")
+            edge_rows = self._sql("SELECT DISTINCT relationship_kind AS type FROM gl_edge")
+            node_kinds = sorted({str(r["kind"]) for r in node_rows if r.get("kind")})
+            edge_kinds = sorted({str(r["type"]) for r in edge_rows if r.get("type")})
+            if not node_kinds and not edge_kinds:
+                return _load_fixture_graph()[0]
             return GraphSchema(
-                node_kinds=kinds or ["gl_definition"], edge_kinds=["gl_edge"], source="glab"
+                node_kinds=node_kinds or ["gl_definition"],
+                edge_kinds=edge_kinds or ["gl_edge"],
+                source="glab",
             )
         except Exception:
             return _load_fixture_graph()[0]

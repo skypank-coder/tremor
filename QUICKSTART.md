@@ -43,13 +43,12 @@ cp .env.example .env
 Tunable thresholds and risk weights live in one obvious place:
 [agents/config.py](agents/config.py).
 
-## Install the skill on the GitLab Duo Agent Platform
+## The skill on the GitLab Duo Agent Platform
 
-One line, copy-paste — see [skills/blast-radius/SKILL.md](skills/blast-radius/SKILL.md):
-
-```bash
-glab duo skill install ./skills/blast-radius
-```
+[skills/blast-radius/SKILL.md](skills/blast-radius/SKILL.md) is a self-contained,
+MIT-licensed skill (triggers, Orbit context, and tool grants in its frontmatter). On a
+GitLab instance with the Duo Agent Platform enabled, import it via **Explore → AI
+Catalog** to publish and share it. The flow runs offline today without any platform setup.
 
 ## The auto-trigger workflow
 

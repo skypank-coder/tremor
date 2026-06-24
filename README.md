@@ -140,11 +140,14 @@ Backend only (no Node): `make backend`, then
 
 Full details: [QUICKSTART.md](QUICKSTART.md).
 
-## Install the skill (Duo Agent Platform)
+## The skill (Duo Agent Platform)
 
-```bash
-glab duo skill install ./skills/blast-radius
-```
+[`skills/blast-radius/SKILL.md`](skills/blast-radius/SKILL.md) is a self-contained,
+MIT-licensed Duo Agent Platform skill — name, triggers (`merge_request.*`), Orbit
+context, and tool grants (`orbit.get_graph_schema` / `orbit.query_graph`) in the
+frontmatter. On a GitLab instance with the Duo Agent Platform enabled, import it via
+**Explore → AI Catalog** (Maintainer/Owner role) to publish and share it across projects.
+The flow itself runs today against any Orbit transport — no platform setup needed.
 
 ## Connect to live Orbit
 

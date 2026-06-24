@@ -68,12 +68,21 @@ def schema_query() -> dict[str, Any]:
 
 # ---------------------------------------------------------------- local SQL ---
 
-# The local Orbit graph stores code definitions and their relationships.
+# The local Orbit graph stores code definitions and their relationships. The DuckDB
+# columns (Orbit local v0.79) are aliased here to the names the adapter's row mapper
+# expects: gl_definition(id, name, fqn, file_path, definition_type) and
+# gl_edge(source_id, target_id, relationship_kind, source_kind, target_kind).
 LOCAL_NODES_SQL = (
-    "SELECT id, name, fqname, path, kind FROM gl_definition LIMIT {limit}"
+    "SELECT CAST(id AS VARCHAR) AS id, name, fqn AS fqname, "
+    "file_path AS path, definition_type AS kind "
+    "FROM gl_definition LIMIT {limit}"
 )
 LOCAL_EDGES_SQL = (
-    "SELECT source_id, target_id, type FROM gl_edge LIMIT {limit}"
+    "SELECT CAST(source_id AS VARCHAR) AS source_id, "
+    "CAST(target_id AS VARCHAR) AS target_id, relationship_kind AS type "
+    "FROM gl_edge "
+    "WHERE source_kind = 'Definition' AND target_kind = 'Definition' "
+    "LIMIT {limit}"
 )
 
 

@@ -306,7 +306,7 @@ export function Stack() {
           <h3>Orbit + Skill</h3>
           <p className="muted">
             MCP / REST / CLI / local transports. Ships as a Duo Agent Platform skill with an MR-open
-            auto-trigger and a one-line install.
+            auto-trigger, importable via the GitLab AI Catalog.
           </p>
         </motion.div>
       </div>
@@ -314,7 +314,7 @@ export function Stack() {
         <pre className="codeblock">
 {`make install      # backend (+ web), copies .env
 make demo         # FastAPI :8000 + dashboard :3000
-glab duo skill install ./skills/blast-radius`}
+make orbit-check T=glab   # prove live Orbit (no account)`}
         </pre>
       </motion.div>
     </section>
