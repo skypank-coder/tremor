@@ -3,11 +3,22 @@
 Public YouTube/Vimeo. **No copyrighted music, no third-party trademarks.** Judges may
 stop at 3:00 — front-load the proof.
 
-Setup before recording:
+Setup before recording (macOS/Linux):
 ```bash
 make demo                       # backend :8000 + dashboard :3000
 glab orbit local --install && glab orbit local index .   # for the live-Orbit shot
 ```
+
+Setup before recording (Windows / no `make`, 3 terminals):
+```powershell
+python -m uvicorn server.main:app --port 8000      # terminal 1 (backend)
+cd web; npm run dev                                 # terminal 2 (dashboard :3000)
+glab orbit local index .                            # terminal 3, then:
+$env:ORBIT_TRANSPORT="glab"; python scripts/verify_orbit.py --transport glab
+# ^ prints the traversal DSL + ~946 nodes / 919 edges (transport=glab) — the live-Orbit shot
+```
+Check `http://localhost:8000/health` shows `"llm_enabled": true` (Groq key set) so the
+MR comment includes the 🤖 executive summary.
 
 ---
 
