@@ -10,7 +10,13 @@
 > along the real edges Orbit returns, and the graph visibly **re-arranges** when the
 > safer split is applied.
 
-<sub>**MIT** licensed ([LICENSE](LICENSE)) · **119 passing tests** · runs **fully offline** with zero credentials (`make demo`) · GitLab Duo Agent Platform skill</sub>
+<sub>**MIT** licensed ([LICENSE](LICENSE)) · **119 passing tests** · runs **fully offline** with zero credentials (`make demo`) · GitLab Duo Agent Platform flow</sub>
+
+### 🔗 Links
+- 🎬 **Demo video (≤3 min):** https://youtu.be/9LkpuaUnLyo
+- 🤖 **AI Catalog agent:** https://gitlab.com/explore/ai-catalog/agents/1012041
+- 📦 **Project (open source · MIT):** https://gitlab.com/gitlab-ai-hackathon/transcend/39301572
+- 🏆 Built for the **GitLab Transcend Hackathon** — Showcase Track
 
 > ⚡ **See it move:** the demo video shows the detonation + safer-split re-arrange end to
 > end. Run it yourself in 30 seconds with `make demo` (zero credentials) — see
@@ -144,9 +150,13 @@ Full details: [QUICKSTART.md](QUICKSTART.md).
 [`skills/blast-radius/SKILL.md`](skills/blast-radius/SKILL.md) is a self-contained,
 MIT-licensed Duo Agent Platform skill — name, triggers (`merge_request.*`), Orbit
 context, and tool grants (`orbit.get_graph_schema` / `orbit.query_graph`) in the
-frontmatter. On a GitLab instance with the Duo Agent Platform enabled, import it via
-**Explore → AI Catalog** (Maintainer/Owner role) to publish and share it across projects.
-The flow itself runs today against any Orbit transport — no platform setup needed.
+frontmatter; the published agent's full definition (system prompt + tools) is mirrored in
+[`skills/blast-radius/agent.yml`](skills/blast-radius/agent.yml).
+
+**Published to the AI Catalog:** https://gitlab.com/explore/ai-catalog/agents/1012041 —
+on a GitLab instance with the Duo Agent Platform enabled, import it via **Explore → AI
+Catalog** (Maintainer/Owner role) to publish and share it across projects. The flow itself
+runs today against any Orbit transport — no platform setup needed.
 
 ## Connect to live Orbit
 
