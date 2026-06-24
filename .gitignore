@@ -25,3 +25,8 @@ npm-debug.log*
 .DS_Store
 Thumbs.db
 .idea/
+
+# Internal submission/process docs (not part of the public product)
+SUBMISSION.md
+docs/VIDEO.md
+docs/CAPTURE.md

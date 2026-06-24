@@ -14,8 +14,7 @@
 
 > ⚡ **See it move:** the demo video shows the detonation + safer-split re-arrange end to
 > end. Run it yourself in 30 seconds with `make demo` (zero credentials) — see
-> [QUICKSTART.md](QUICKSTART.md). To capture the GIFs for this header, follow
-> [docs/CAPTURE.md](docs/CAPTURE.md).
+> [QUICKSTART.md](QUICKSTART.md).
 
 ---
 
@@ -194,11 +193,6 @@ carbon factors. No secrets in the repo; the offline path needs none.
 ```bash
 make test      # 119 passing
 ```
-
-## Submitting
-
-Checklist + steps: [SUBMISSION.md](SUBMISSION.md) · Devpost text: [DEVPOST.md](DEVPOST.md) ·
-video shot-list: [docs/VIDEO.md](docs/VIDEO.md).
 
 ## License
 
