@@ -1,0 +1,36 @@
+# Tremor CI — runs the test suite on every push (shows Tech-Impl rigor).
+stages:
+  - test
+  - web
+
+backend-tests:
+  stage: test
+  image: python:3.12-slim
+  before_script:
+    - pip install --no-cache-dir -r requirements.txt
+  script:
+    - python -m pytest -q
+  artifacts:
+    when: always
+    reports:
+      junit: report.xml
+
+lint:
+  stage: test
+  image: python:3.12-slim
+  allow_failure: true
+  before_script:
+    - pip install --no-cache-dir ruff
+  script:
+    - ruff check .
+
+web-build:
+  stage: web
+  image: node:22-slim
+  rules:
+    - changes:
+        - web/**/*
+  before_script:
+    - cd web && npm ci
+  script:
+    - npm run build

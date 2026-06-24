@@ -1,0 +1,383 @@
+{
+  "nodes": [
+    {
+      "id": "auth/session.py",
+      "label": "session.py",
+      "kind": "file",
+      "path": "auth/session.py",
+      "owners": [
+        "@maya",
+        "@identity-team"
+      ],
+      "team": "Identity",
+      "security_sensitive": true
+    },
+    {
+      "id": "auth/tokens.py",
+      "label": "tokens.py",
+      "kind": "file",
+      "path": "auth/tokens.py",
+      "owners": [
+        "@maya"
+      ],
+      "team": "Identity",
+      "security_sensitive": true
+    },
+    {
+      "id": "auth/middleware.py",
+      "label": "middleware.py",
+      "kind": "file",
+      "path": "auth/middleware.py",
+      "owners": [
+        "@identity-team"
+      ],
+      "team": "Identity",
+      "security_sensitive": true
+    },
+    {
+      "id": "api/gateway.py",
+      "label": "gateway.py",
+      "kind": "file",
+      "path": "api/gateway.py",
+      "owners": [
+        "@dev-lin"
+      ],
+      "team": "Platform",
+      "security_sensitive": false
+    },
+    {
+      "id": "api/users.py",
+      "label": "users.py",
+      "kind": "file",
+      "path": "api/users.py",
+      "owners": [
+        "@dev-lin"
+      ],
+      "team": "Platform",
+      "security_sensitive": false
+    },
+    {
+      "id": "api/orders.py",
+      "label": "orders.py",
+      "kind": "file",
+      "path": "api/orders.py",
+      "owners": [
+        "@sam"
+      ],
+      "team": "Commerce",
+      "security_sensitive": false
+    },
+    {
+      "id": "api/billing.py",
+      "label": "billing.py",
+      "kind": "file",
+      "path": "api/billing.py",
+      "owners": [
+        "@sam",
+        "@commerce-team"
+      ],
+      "team": "Commerce",
+      "security_sensitive": true
+    },
+    {
+      "id": "services/checkout.py",
+      "label": "checkout.py",
+      "kind": "file",
+      "path": "services/checkout.py",
+      "owners": [
+        "@sam"
+      ],
+      "team": "Commerce",
+      "security_sensitive": false
+    },
+    {
+      "id": "services/notifications.py",
+      "label": "notifications.py",
+      "kind": "file",
+      "path": "services/notifications.py",
+      "owners": [
+        "@kai"
+      ],
+      "team": "Growth",
+      "security_sensitive": false
+    },
+    {
+      "id": "services/audit.py",
+      "label": "audit.py",
+      "kind": "file",
+      "path": "services/audit.py",
+      "owners": [
+        "@security-team"
+      ],
+      "team": "Security",
+      "security_sensitive": true
+    },
+    {
+      "id": "services/reporting.py",
+      "label": "reporting.py",
+      "kind": "file",
+      "path": "services/reporting.py",
+      "owners": [
+        "@rin"
+      ],
+      "team": "Data",
+      "security_sensitive": false
+    },
+    {
+      "id": "web/dashboard.tsx",
+      "label": "dashboard.tsx",
+      "kind": "file",
+      "path": "web/dashboard.tsx",
+      "owners": [
+        "@ada"
+      ],
+      "team": "Frontend",
+      "security_sensitive": false
+    },
+    {
+      "id": "web/login.tsx",
+      "label": "login.tsx",
+      "kind": "file",
+      "path": "web/login.tsx",
+      "owners": [
+        "@ada"
+      ],
+      "team": "Frontend",
+      "security_sensitive": false
+    },
+    {
+      "id": "lib/cache.py",
+      "label": "cache.py",
+      "kind": "file",
+      "path": "lib/cache.py",
+      "owners": [
+        "@dev-lin"
+      ],
+      "team": "Platform",
+      "security_sensitive": false
+    },
+    {
+      "id": "lib/db.py",
+      "label": "db.py",
+      "kind": "file",
+      "path": "lib/db.py",
+      "owners": [
+        "@dev-lin"
+      ],
+      "team": "Platform",
+      "security_sensitive": false
+    },
+    {
+      "id": "svc:identity",
+      "label": "identity-service",
+      "kind": "service",
+      "path": null,
+      "owners": [
+        "@identity-team"
+      ],
+      "team": "Identity",
+      "security_sensitive": false
+    },
+    {
+      "id": "svc:commerce",
+      "label": "commerce-service",
+      "kind": "service",
+      "path": null,
+      "owners": [
+        "@commerce-team"
+      ],
+      "team": "Commerce",
+      "security_sensitive": false
+    },
+    {
+      "id": "svc:gateway",
+      "label": "api-gateway",
+      "kind": "service",
+      "path": null,
+      "owners": [
+        "@dev-lin"
+      ],
+      "team": "Platform",
+      "security_sensitive": false
+    },
+    {
+      "id": "pipe:identity-ci",
+      "label": "identity-ci",
+      "kind": "pipeline",
+      "path": null,
+      "owners": [],
+      "team": null,
+      "security_sensitive": false
+    },
+    {
+      "id": "pipe:gateway-ci",
+      "label": "gateway-ci",
+      "kind": "pipeline",
+      "path": null,
+      "owners": [],
+      "team": null,
+      "security_sensitive": false
+    },
+    {
+      "id": "pipe:commerce-ci",
+      "label": "commerce-ci",
+      "kind": "pipeline",
+      "path": null,
+      "owners": [],
+      "team": null,
+      "security_sensitive": false
+    },
+    {
+      "id": "pipe:e2e",
+      "label": "e2e-suite",
+      "kind": "pipeline",
+      "path": null,
+      "owners": [],
+      "team": null,
+      "security_sensitive": false
+    }
+  ],
+  "edges": [
+    {
+      "source": "auth/tokens.py",
+      "target": "auth/session.py",
+      "kind": "calls"
+    },
+    {
+      "source": "auth/middleware.py",
+      "target": "auth/session.py",
+      "kind": "calls"
+    },
+    {
+      "source": "api/gateway.py",
+      "target": "auth/middleware.py",
+      "kind": "calls"
+    },
+    {
+      "source": "api/users.py",
+      "target": "auth/session.py",
+      "kind": "calls"
+    },
+    {
+      "source": "api/orders.py",
+      "target": "auth/middleware.py",
+      "kind": "calls"
+    },
+    {
+      "source": "api/billing.py",
+      "target": "auth/tokens.py",
+      "kind": "calls"
+    },
+    {
+      "source": "services/checkout.py",
+      "target": "api/orders.py",
+      "kind": "calls"
+    },
+    {
+      "source": "services/checkout.py",
+      "target": "api/billing.py",
+      "kind": "calls"
+    },
+    {
+      "source": "services/notifications.py",
+      "target": "api/users.py",
+      "kind": "calls"
+    },
+    {
+      "source": "services/audit.py",
+      "target": "auth/session.py",
+      "kind": "calls"
+    },
+    {
+      "source": "services/reporting.py",
+      "target": "api/orders.py",
+      "kind": "calls"
+    },
+    {
+      "source": "web/dashboard.tsx",
+      "target": "api/gateway.py",
+      "kind": "depends_on"
+    },
+    {
+      "source": "web/login.tsx",
+      "target": "api/users.py",
+      "kind": "depends_on"
+    },
+    {
+      "source": "api/users.py",
+      "target": "lib/db.py",
+      "kind": "imports"
+    },
+    {
+      "source": "auth/session.py",
+      "target": "lib/cache.py",
+      "kind": "imports"
+    },
+    {
+      "source": "auth/session.py",
+      "target": "lib/db.py",
+      "kind": "imports"
+    },
+    {
+      "source": "svc:identity",
+      "target": "auth/session.py",
+      "kind": "depends_on"
+    },
+    {
+      "source": "svc:identity",
+      "target": "auth/middleware.py",
+      "kind": "depends_on"
+    },
+    {
+      "source": "svc:gateway",
+      "target": "api/gateway.py",
+      "kind": "depends_on"
+    },
+    {
+      "source": "svc:commerce",
+      "target": "api/billing.py",
+      "kind": "depends_on"
+    },
+    {
+      "source": "svc:commerce",
+      "target": "services/checkout.py",
+      "kind": "depends_on"
+    },
+    {
+      "source": "auth/session.py",
+      "target": "pipe:identity-ci",
+      "kind": "triggers"
+    },
+    {
+      "source": "auth/middleware.py",
+      "target": "pipe:identity-ci",
+      "kind": "triggers"
+    },
+    {
+      "source": "api/gateway.py",
+      "target": "pipe:gateway-ci",
+      "kind": "triggers"
+    },
+    {
+      "source": "api/billing.py",
+      "target": "pipe:commerce-ci",
+      "kind": "triggers"
+    },
+    {
+      "source": "services/checkout.py",
+      "target": "pipe:commerce-ci",
+      "kind": "triggers"
+    },
+    {
+      "source": "api/users.py",
+      "target": "pipe:e2e",
+      "kind": "triggers"
+    },
+    {
+      "source": "web/login.tsx",
+      "target": "pipe:e2e",
+      "kind": "triggers"
+    }
+  ],
+  "transport": "fixture"
+}

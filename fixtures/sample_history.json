@@ -1,0 +1,14 @@
+{
+  "window_days": 180,
+  "source": "fixture",
+  "nodes": [
+    {"node_id": "auth/session.py", "incident_count": 3, "pipeline_failures": 7, "recent_mrs": 14, "last_incident_days_ago": 11, "note": "Touched in 3 of the last 6 months' incidents; correlated with identity-ci breakages."},
+    {"node_id": "auth/tokens.py", "incident_count": 2, "pipeline_failures": 4, "recent_mrs": 6, "last_incident_days_ago": 23, "note": "Token rotation change caused a billing auth outage in Q1."},
+    {"node_id": "auth/middleware.py", "incident_count": 1, "pipeline_failures": 3, "recent_mrs": 5, "last_incident_days_ago": 40, "note": "One gateway 5xx spike traced here."},
+    {"node_id": "api/billing.py", "incident_count": 2, "pipeline_failures": 5, "recent_mrs": 9, "last_incident_days_ago": 18, "note": "Revenue-path; historically fragile under auth changes."},
+    {"node_id": "services/checkout.py", "incident_count": 1, "pipeline_failures": 2, "recent_mrs": 4, "last_incident_days_ago": 55, "note": "Flaky e2e under checkout auth changes."},
+    {"node_id": "api/gateway.py", "incident_count": 1, "pipeline_failures": 2, "recent_mrs": 8, "last_incident_days_ago": 60, "note": "Edge-of-blast; rarely the root cause."},
+    {"node_id": "api/users.py", "incident_count": 0, "pipeline_failures": 1, "recent_mrs": 7, "last_incident_days_ago": null, "note": "Stable."},
+    {"node_id": "services/audit.py", "incident_count": 1, "pipeline_failures": 1, "recent_mrs": 2, "last_incident_days_ago": 90, "note": "Compliance-sensitive; audit gaps are high-severity."}
+  ]
+}
