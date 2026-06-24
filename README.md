@@ -12,11 +12,10 @@
 
 <sub>**MIT** licensed ([LICENSE](LICENSE)) · **119 passing tests** · runs **fully offline** with zero credentials (`make demo`) · GitLab Duo Agent Platform skill</sub>
 
-| ⚡ Detonation | ✂ Safer-split re-arrange |
-|---|---|
-| ![detonation](docs/detonation.gif) | ![rearrange](docs/rearrange.gif) |
-
-<sub>GIFs render after you record them once — see [docs/CAPTURE.md](docs/CAPTURE.md). The whole demo runs with zero credentials.</sub>
+> ⚡ **See it move:** the demo video shows the detonation + safer-split re-arrange end to
+> end. Run it yourself in 30 seconds with `make demo` (zero credentials) — see
+> [QUICKSTART.md](QUICKSTART.md). To capture the GIFs for this header, follow
+> [docs/CAPTURE.md](docs/CAPTURE.md).
 
 ---
 
